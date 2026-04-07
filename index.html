@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal Seguro</title>
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff66;
+    font-family:monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:450px;
+    border:1px solid #00ff66;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 25px #00ff66;
+    background:#020202;
+}
+
+.line{
+    margin:10px 0;
+    min-height:20px;
+}
+
+.progress{
+    width:100%;
+    height:20px;
+    border:1px solid #00ff66;
+    margin-top:20px;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#00ff66;
+    animation:load 6s linear forwards;
+}
+
+@keyframes load{
+    from{width:0%;}
+    to{width:100%;}
+}
+
+.final{
+    display:none;
+    text-align:center;
+    font-size:34px;
+    color:red;
+    font-weight:bold;
+    text-shadow:0 0 20px red;
+    animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="terminal">
+    <div class="line" id="l1"></div>
+    <div class="line" id="l2"></div>
+    <div class="line" id="l3"></div>
+    <div class="line" id="l4"></div>
+    <div class="line" id="l5"></div>
+
+    <div class="progress">
+        <div class="bar"></div>
+    </div>
+</div>
+
+<div class="final" id="final">
+    HACKEADO COM SUCESSO
+</div>
+
+<script>
+const linhas = [
+    "Iniciando varredura...",
+    "Nome: NICOLAS D. A. B.",
+    "CPF: XXX.XXX.XXX-XX",
+    "Endereço localizado...",
+    "Enviando dados para Jorge..."
+];
+
+let i = 0;
+
+function escrever(){
+    if(i < linhas.length){
+        document.getElementById("l"+(i+1)).textContent = linhas[i];
+        i++;
+        setTimeout(escrever,1000);
+    }
+}
+
+escrever();
+
+setTimeout(()=>{
+    document.getElementById("terminal").style.display="none";
+    document.getElementById("final").style.display="block";
+},7000);
+</script>
+
+</body>
+      </html>
